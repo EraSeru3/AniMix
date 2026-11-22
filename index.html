@@ -64,15 +64,23 @@
         transition: background-color 0.3s, color 0.3s;
       }
 
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      /* ---------- Mobile-first база ---------- */
+
       .wrap {
         max-width: 1100px;
         margin: 0 auto;
-        padding: 0 20px;
+        padding: 0 16px;
         position: relative;
       }
 
-      header {
-        padding: 70px 0 50px;
+      .site-header {
+        padding: 64px 0 32px;
         text-align: center;
         background: radial-gradient(
           900px 400px at 50% -10%,
@@ -84,14 +92,15 @@
 
       .theme-toggle {
         position: absolute;
-        top: 20px;
-        right: 20px;
+        top: 12px;
+        right: 12px;
         background: var(--btn-bg);
         color: var(--btn-tx);
         border: 1px solid var(--btn-border);
         padding: 8px 14px;
         border-radius: 20px;
         cursor: pointer;
+        font: inherit;
         font-size: 14px;
         font-weight: 500;
         display: flex;
@@ -107,8 +116,8 @@
       }
 
       h1 {
-        margin: 0 0 14px;
-        font-size: clamp(32px, 6vw, 54px);
+        margin: 0 0 12px;
+        font-size: clamp(32px, 9vw, 54px);
         letter-spacing: 0.5px;
         background: linear-gradient(90deg, var(--ac), var(--ac2));
         -webkit-background-clip: text;
@@ -120,36 +129,46 @@
         margin: 0 auto;
         max-width: 560px;
         color: var(--mut);
-        font-size: 17px;
+        font-size: 16px;
       }
 
-      h2 {
-        font-size: 26px;
+      /* Секция с карточками */
+      .genres {
+        padding: 8px 0 40px;
+      }
+
+      .genres__head {
+        margin-bottom: 20px;
+      }
+
+      .genres__title {
+        font-size: 22px;
         margin: 0 0 6px;
       }
 
-      .sec-note {
+      .genres__note {
         color: var(--mut);
-        margin: 0 0 26px;
+        margin: 0;
         font-size: 15px;
       }
 
-      .grid {
+      /* Мобильная версия: одна колонка */
+      .cards {
         display: grid;
-        gap: 18px;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        padding-bottom: 60px;
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
 
       .card {
         background: var(--card);
         border: 1px solid var(--line);
         border-radius: 16px;
-        padding: 22px;
+        padding: 18px;
         transition: 0.25s transform, 0.25s border-color, 0.25s box-shadow,
           0.3s background-color;
         position: relative;
         overflow: hidden;
+        height: 100%;
       }
 
       .card::after {
@@ -167,16 +186,17 @@
         box-shadow: 0 14px 34px rgba(176, 107, 255, 0.18);
       }
 
-      .ico {
+      .card__icon {
         font-size: 28px;
+        line-height: 1;
       }
 
-      .card h3 {
+      .card__title {
         margin: 10px 0 8px;
-        font-size: 20px;
+        font-size: 19px;
       }
 
-      .card p {
+      .card__text {
         margin: 0 0 14px;
         color: var(--mut);
         font-size: 15px;
@@ -198,33 +218,101 @@
         transition: background-color 0.3s, color 0.3s;
       }
 
-      footer {
-        background: var(--bg2);
-        border-top: 1px solid var(--line);
-        padding-top: 0;
-        transition: background-color 0.3s;
-      }
-
-      .fbot {
-        text-align: center;
-        color: var(--mut);
-        font-size: 14px;
-        padding: 22px 0 34px;
-      }
-
-      .img-banner {
-        margin: 0 auto 50px;
+      .banner {
+        margin: 0 auto 32px;
         max-width: 1100px;
-        padding: 0 20px;
+        padding: 0 16px;
       }
-      .img-banner img {
+
+      .banner img {
         width: 100%;
-        max-height: 400px;
+        max-height: 240px;
         object-fit: cover;
         border-radius: 16px;
         border: 1px solid var(--line);
         display: block;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      .site-footer {
+        background: var(--bg2);
+        border-top: 1px solid var(--line);
+        transition: background-color 0.3s;
+      }
+
+      .site-footer p {
+        margin: 0;
+        text-align: center;
+        color: var(--mut);
+        font-size: 14px;
+        padding: 20px 0 28px;
+      }
+
+      /* ---------- Планшет и десктоп: от 600px ---------- */
+
+      @media (min-width: 600px) {
+        .wrap {
+          padding: 0 20px;
+        }
+
+        .site-header {
+          padding: 70px 0 50px;
+        }
+
+        .theme-toggle {
+          top: 20px;
+          right: 20px;
+        }
+
+        .sub {
+          font-size: 17px;
+        }
+
+        .genres {
+          padding: 8px 0 60px;
+        }
+
+        .genres__head {
+          margin-bottom: 26px;
+        }
+
+        .genres__title {
+          font-size: 26px;
+        }
+
+        .cards {
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 18px;
+        }
+
+        .card {
+          padding: 22px;
+        }
+
+        .card__title {
+          font-size: 20px;
+        }
+
+        .banner {
+          padding: 0 20px;
+          margin-bottom: 50px;
+        }
+
+        .banner img {
+          max-height: 400px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card,
+        .theme-toggle {
+          transition: none;
+        }
+
+        .card:hover,
+        .theme-toggle:hover {
+          transform: none;
+        }
       }
 
       @media (prefers-color-scheme: light) {
@@ -235,9 +323,14 @@
     </style>
   </head>
   <body>
-    <header>
-      <button class="theme-toggle" id="themeBtn" aria-label="Переключить тему">
-        <span id="themeIcon">☀️</span>
+    <header class="site-header">
+      <button
+        class="theme-toggle"
+        id="themeBtn"
+        type="button"
+        aria-label="Переключить тему"
+      >
+        <span id="themeIcon" aria-hidden="true">☀️</span>
         <span id="themeText">Светлая</span>
       </button>
       <div class="wrap">
@@ -246,126 +339,161 @@
       </div>
     </header>
 
-    <main class="wrap">
-      <h2>Основные жанры</h2>
-      <p class="sec-note">Восемь самых популярных жанров Аниме.</p>
-      <div class="grid">
-        <article class="card">
-          <div class="ico">⚔️</div>
-          <h3>Сёнэн</h3>
-          <p>
-            Аниме для юной мужской аудитории: динамичные бои, дружба, упорные
-            тренировки и герой, который становится сильнее с каждой серией.
-          </p>
-          <div class="tags">
-            <span class="tag">экшен</span><span class="tag">дружба</span
-            ><span class="tag">рост героя</span>
-          </div>
-        </article>
+    <main>
+      <section class="genres wrap" aria-labelledby="genres-title">
+        <header class="genres__head">
+          <h2 class="genres__title" id="genres-title">Основные жанры</h2>
+          <p class="genres__note">Восемь самых популярных жанров аниме.</p>
+        </header>
 
-        <article class="card">
-          <div class="ico">🌸</div>
-          <h3>Сёдзё</h3>
-          <p>
-            Истории о чувствах и взрослении, рассчитанные на девушек. На основе
-            здесь школьная романтика, переживания и тёплая, мягкая рисовка.
-          </p>
-          <div class="tags">
-            <span class="tag">романтика</span><span class="tag">драма</span
-            ><span class="tag">школа</span>
-          </div>
-        </article>
+        <ul class="cards">
+          <li>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">⚔️</span>
+              <h3 class="card__title">Сёнэн</h3>
+              <p class="card__text">
+                Аниме для юной мужской аудитории: динамичные бои, дружба,
+                упорные тренировки и герой, который становится сильнее с каждой
+                серией.
+              </p>
+              <ul class="tags" aria-label="Теги">
+                <li class="tag">экшен</li>
+                <li class="tag">дружба</li>
+                <li class="tag">рост героя</li>
+              </ul>
+            </article>
+          </li>
 
-        <article class="card">
-          <div class="ico">🌀</div>
-          <h3>Исекай</h3>
-          <p>
-            Герой попадает в другой мир — фэнтезийный, игровой или магический —
-            и начинает жизнь заново, часто с необычными способностями.
-          </p>
-          <div class="tags">
-            <span class="tag">другой мир</span
-            ><span class="tag">приключения</span><span class="tag">RPG</span>
-          </div>
-        </article>
+          <li>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">🌸</span>
+              <h3 class="card__title">Сёдзё</h3>
+              <p class="card__text">
+                Истории о чувствах и взрослении, рассчитанные на девушек. В
+                основе — школьная романтика, переживания и тёплая, мягкая
+                рисовка.
+              </p>
+              <ul class="tags" aria-label="Теги">
+                <li class="tag">романтика</li>
+                <li class="tag">драма</li>
+                <li class="tag">школа</li>
+              </ul>
+            </article>
+          </li>
 
-        <article class="card">
-          <div class="ico">🤖</div>
-          <h3>Меха</h3>
-          <p>
-            Гигантские боевые роботы, пилоты и масштабные конфликты. Часто
-            соединяет зрелищные сражения с размышлениями о войне, жестокой
-            власти и человечности.
-          </p>
-          <div class="tags">
-            <span class="tag">роботы</span><span class="tag">sci-fi</span
-            ><span class="tag">война</span>
-          </div>
-        </article>
+          <li>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">🌀</span>
+              <h3 class="card__title">Исекай</h3>
+              <p class="card__text">
+                Герой попадает в другой мир — фэнтезийный, игровой или
+                магический — и начинает жизнь заново, часто с необычными
+                способностями.
+              </p>
+              <ul class="tags" aria-label="Теги">
+                <li class="tag">другой мир</li>
+                <li class="tag">приключения</li>
+                <li class="tag">RPG</li>
+              </ul>
+            </article>
+          </li>
 
-        <article class="card">
-          <div class="ico">☕</div>
-          <h3>Повседневность</h3>
-          <p>
-            Спокойные истории без глобальных катастроф: будни, разговоры,
-            привычная всеми рутина. Идеально, когда хочется отдохнуть.
-          </p>
-          <div class="tags">
-            <span class="tag">уют</span><span class="tag">комедия</span
-            ><span class="tag">без спешки</span>
-          </div>
-        </article>
+          <li>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">🤖</span>
+              <h3 class="card__title">Меха</h3>
+              <p class="card__text">
+                Гигантские боевые роботы, пилоты и масштабные конфликты. Часто
+                соединяет зрелищные сражения с размышлениями о войне, жестокой
+                власти и человечности.
+              </p>
+              <ul class="tags" aria-label="Теги">
+                <li class="tag">роботы</li>
+                <li class="tag">sci-fi</li>
+                <li class="tag">война</li>
+              </ul>
+            </article>
+          </li>
 
-        <article class="card">
-          <div class="ico">🧠</div>
-          <h3>Психологический триллер</h3>
-          <p>
-            Напряжённые интеллектуальные дуэли, тёмные мотивы и неожиданные
-            повороты. Заставляет думать и сомневаться в героях и их поступках.
-          </p>
-          <div class="tags">
-            <span class="tag">детектив</span><span class="tag">интрига</span
-            ><span class="tag">тьма</span>
-          </div>
-        </article>
+          <li>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">☕</span>
+              <h3 class="card__title">Повседневность</h3>
+              <p class="card__text">
+                Спокойные истории без глобальных катастроф: будни, разговоры,
+                привычная всем рутина. Идеально, когда хочется отдохнуть.
+              </p>
+              <ul class="tags" aria-label="Теги">
+                <li class="tag">уют</li>
+                <li class="tag">комедия</li>
+                <li class="tag">без спешки</li>
+              </ul>
+            </article>
+          </li>
 
-        <article class="card">
-          <div class="ico">🏐</div>
-          <h3>Спокон</h3>
-          <p>
-            Спортивные драмы: команда, изнурительные тренировки, важные матчи и
-            характер, который куётся через поражения и победы.
-          </p>
-          <div class="tags">
-            <span class="tag">спорт</span><span class="tag">команда</span
-            ><span class="tag">мотивация</span>
-          </div>
-        </article>
+          <li>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">🧠</span>
+              <h3 class="card__title">Психологический триллер</h3>
+              <p class="card__text">
+                Напряжённые интеллектуальные дуэли, тёмные мотивы и неожиданные
+                повороты. Заставляет думать и сомневаться в героях и их
+                поступках.
+              </p>
+              <ul class="tags" aria-label="Теги">
+                <li class="tag">детектив</li>
+                <li class="tag">интрига</li>
+                <li class="tag">тьма</li>
+              </ul>
+            </article>
+          </li>
 
-        <article class="card">
-          <div class="ico">✨</div>
-          <h3>Фэнтези и магия</h3>
-          <p>
-            Волшебные миры, заклинания, древние легенды и путешествия. Большие
-            вселенные с проработанной мифологией и яркими персонажами.
-          </p>
-          <div class="tags">
-            <span class="tag">магия</span><span class="tag">путешествия</span
-            ><span class="tag">эпик</span>
-          </div>
-        </article>
-      </div>
+          <li>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">🏐</span>
+              <h3 class="card__title">Спокон</h3>
+              <p class="card__text">
+                Спортивные драмы: команда, изнурительные тренировки, важные
+                матчи и характер, который куётся через поражения и победы.
+              </p>
+              <ul class="tags" aria-label="Теги">
+                <li class="tag">спорт</li>
+                <li class="tag">команда</li>
+                <li class="tag">мотивация</li>
+              </ul>
+            </article>
+          </li>
+
+          <li>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">✨</span>
+              <h3 class="card__title">Фэнтези и магия</h3>
+              <p class="card__text">
+                Волшебные миры, заклинания, древние легенды и путешествия.
+                Большие вселенные с проработанной мифологией и яркими
+                персонажами.
+              </p>
+              <ul class="tags" aria-label="Теги">
+                <li class="tag">магия</li>
+                <li class="tag">путешествия</li>
+                <li class="tag">эпик</li>
+              </ul>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <figure class="banner">
+        <img
+          src="https://en.free-wallpapers.su/data/media/3/big/anm8025.jpg"
+          alt="Аниме баннер"
+          loading="lazy"
+        />
+      </figure>
     </main>
 
-    <figure class="img-banner">
-      <img
-        src="https://en.free-wallpapers.su/data/media/3/big/anm8025.jpg"
-        alt="Аниме баннер"
-      />
-    </figure>
-
-    <footer>
-      <div class="fbot">AniMix · подборка жанров аниме · 2026</div>
+    <footer class="site-footer">
+      <p>AniMix · подборка жанров аниме · 2026</p>
     </footer>
 
     <script>
@@ -374,8 +502,21 @@
       const themeText = document.getElementById('themeText');
       const root = document.documentElement;
 
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'light') {
+      function readTheme() {
+        try {
+          return localStorage.getItem('theme');
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveTheme(value) {
+        try {
+          localStorage.setItem('theme', value);
+        } catch (e) {}
+      }
+
+      if (readTheme() === 'light') {
         root.setAttribute('data-theme', 'light');
         themeIcon.textContent = '🌙';
         themeText.textContent = 'Тёмная';
@@ -385,12 +526,12 @@
         const isLight = root.getAttribute('data-theme') === 'light';
         if (isLight) {
           root.removeAttribute('data-theme');
-          localStorage.setItem('theme', 'dark');
+          saveTheme('dark');
           themeIcon.textContent = '☀️';
           themeText.textContent = 'Светлая';
         } else {
           root.setAttribute('data-theme', 'light');
-          localStorage.setItem('theme', 'light');
+          saveTheme('light');
           themeIcon.textContent = '🌙';
           themeText.textContent = 'Тёмная';
         }
