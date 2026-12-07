@@ -18,6 +18,7 @@
         --bg: #292929;
         --bg2: #333333;
         --card: #333333;
+        --mini-card: #272727;
         --line: #000000;
         --tx: #ff6666;
         --mut: #eeeeee;
@@ -34,6 +35,7 @@
         --bg: #f5f5f7;
         --bg2: #e5e5ea;
         --card: #ffffff;
+        --mini-card: #ffffff;
         --line: #e0e0e0;
         --tx: #d32f2f;
         --mut: #444444;
@@ -187,26 +189,29 @@
       }
 
       .cards {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 18px;
       }
 
-      .cards > li {
+      .genre-col {
         display: flex;
-        flex: 1 1 100%;
+        flex-direction: column;
+        gap: 10px;
+        height: 100%;
       }
 
       .card {
         display: flex;
         flex-direction: column;
+        flex: 1 1 auto;
         width: 100%;
         background: var(--card);
         border: 1px solid var(--line);
         border-radius: 16px;
         padding: 18px;
-        transition: 0.25s transform, 0.25s border-color, 0.25s box-shadow,
-          0.3s background-color;
+        transition: transform 0.2s ease, border-color 0.25s, box-shadow 0.25s,
+          background-color 0.3s;
         position: relative;
         overflow: hidden;
       }
@@ -237,26 +242,130 @@
       }
 
       .card__text {
-        margin: 0 0 14px;
+        margin: 0;
         color: var(--mut);
         font-size: 15px;
-        flex-grow: 1;
       }
 
-      .tags {
+      @keyframes like {
+        0% {
+          transform: scale(1);
+        }
+        40% {
+          transform: scale(1.45);
+        }
+        70% {
+          transform: scale(0.92);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .subgenres {
         display: flex;
-        flex-wrap: wrap;
+        flex-direction: column;
         gap: 8px;
       }
 
-      .tag {
-        font-size: 12px;
-        color: var(--tag-tx);
-        background: var(--tag-bg);
+      .mini-card {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--mini-card);
         border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 3px 10px;
-        transition: background-color 0.3s, color 0.3s;
+        border-radius: 12px;
+        padding: 8px 12px;
+        min-height: 48px;
+        opacity: 1;
+        transition: opacity 0.3s ease, min-height 0.3s ease 0.3s,
+          padding 0.3s ease 0.3s, border-width 0.3s ease 0.3s,
+          transform 0.2s ease, background-color 0.3s;
+      }
+
+      .mini-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--ac);
+      }
+
+      .mini-card.removing {
+        opacity: 0;
+        min-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        border-width: 0;
+        overflow: hidden;
+        transform: none;
+      }
+
+      .mini-card__title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--mut);
+        margin-right: 2px;
+      }
+
+      .mini-card > .like-btn {
+        margin-left: auto;
+      }
+
+      .like-btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--btn-bg);
+        color: var(--mut);
+        border: 1px solid var(--btn-border);
+        border-radius: 8px;
+        width: 24px;
+        height: 22px;
+        padding: 0;
+        font: inherit;
+        font-size: 13px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      }
+
+      .like-btn:hover {
+        border-color: var(--tx);
+        color: var(--tx);
+      }
+
+      .like-btn.liked {
+        border-color: var(--tx);
+        color: var(--tx);
+        background: rgba(255, 102, 102, 0.14);
+      }
+
+      .like-btn__heart {
+        display: inline-block;
+        line-height: 1;
+      }
+
+      .like-btn__heart.animating {
+        animation: like 0.45s ease;
+      }
+
+      .mini-card__remove {
+        flex: 0 0 auto;
+        background: transparent;
+        color: var(--mut);
+        border: 1px solid var(--btn-border);
+        border-radius: 6px;
+        width: 22px;
+        height: 22px;
+        line-height: 1;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s;
+      }
+
+      .mini-card__remove:hover {
+        background: var(--tx);
+        color: var(--bg);
+        border-color: var(--tx);
       }
 
       .banner {
@@ -318,14 +427,6 @@
           font-size: 26px;
         }
 
-        .cards {
-          gap: 18px;
-        }
-
-        .cards > li {
-          flex: 1 1 250px;
-        }
-
         .card {
           padding: 22px;
         }
@@ -351,12 +452,19 @@
 
         .card,
         .theme-toggle,
-        .nav-link {
+        .nav-link,
+        .mini-card,
+        .like-btn {
           transition: none;
         }
 
+        .like-btn__heart.animating {
+          animation: none;
+        }
+
         .card:hover,
-        .theme-toggle:hover {
+        .theme-toggle:hover,
+        .mini-card:hover {
           transform: none;
         }
       }
@@ -399,11 +507,13 @@
       <section class="genres wrap" aria-labelledby="genres-title">
         <header class="genres__head">
           <h2 class="genres__title" id="genres-title">Основные жанры</h2>
-          <p class="genres__note">Восемь самых популярных жанров аниме.</p>
+          <p class="genres__note">
+            Восемь жанров аниме и классические поджанры под каждой карточкой.
+          </p>
         </header>
 
         <ul class="cards">
-          <li>
+          <li class="genre-col">
             <article class="card">
               <span class="card__icon" aria-hidden="true">⚔️</span>
               <h3 class="card__title">Сёнэн</h3>
@@ -412,15 +522,69 @@
                 упорные тренировки и герой, который становится сильнее с каждой
                 серией.
               </p>
-              <ul class="tags" aria-label="Теги">
-                <li class="tag">экшен</li>
-                <li class="tag">дружба</li>
-                <li class="tag">рост героя</li>
-              </ul>
             </article>
+            <ul class="subgenres">
+              <li class="mini-card">
+                <span class="mini-card__title">Боевые искусства</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-shonen-martial"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Боевые искусства"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Приключения</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-shonen-adventure"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Приключения"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Экшен</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-shonen-action"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Экшен"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+            </ul>
           </li>
 
-          <li>
+          <li class="genre-col">
             <article class="card">
               <span class="card__icon" aria-hidden="true">🌸</span>
               <h3 class="card__title">Сёдзё</h3>
@@ -429,15 +593,69 @@
                 основе — школьная романтика, переживания и тёплая, мягкая
                 рисовка.
               </p>
-              <ul class="tags" aria-label="Теги">
-                <li class="tag">романтика</li>
-                <li class="tag">драма</li>
-                <li class="tag">школа</li>
-              </ul>
             </article>
+            <ul class="subgenres">
+              <li class="mini-card">
+                <span class="mini-card__title">Дзёсэй</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-shojo-josei"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Дзёсэй"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Школьная романтика</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-shojo-romance"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Школьная романтика"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Сёдзё-ай</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-shojo-ai"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Сёдзё-ай"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+            </ul>
           </li>
 
-          <li>
+          <li class="genre-col">
             <article class="card">
               <span class="card__icon" aria-hidden="true">🌀</span>
               <h3 class="card__title">Исекай</h3>
@@ -446,15 +664,69 @@
                 магический — и начинает жизнь заново, часто с необычными
                 способностями.
               </p>
-              <ul class="tags" aria-label="Теги">
-                <li class="tag">другой мир</li>
-                <li class="tag">приключения</li>
-                <li class="tag">RPG</li>
-              </ul>
             </article>
+            <ul class="subgenres">
+              <li class="mini-card">
+                <span class="mini-card__title">Игровой мир (LitRPG)</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-isekai-litrpg"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Игровой мир"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Перерождение</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-isekai-rebirth"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Перерождение"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Реинкарнация</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-isekai-reincarnation"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Реинкарнация"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+            </ul>
           </li>
 
-          <li>
+          <li class="genre-col">
             <article class="card">
               <span class="card__icon" aria-hidden="true">🤖</span>
               <h3 class="card__title">Меха</h3>
@@ -463,15 +735,69 @@
                 соединяет зрелищные сражения с размышлениями о войне, жестокой
                 власти и человечности.
               </p>
-              <ul class="tags" aria-label="Теги">
-                <li class="tag">роботы</li>
-                <li class="tag">sci-fi</li>
-                <li class="tag">война</li>
-              </ul>
             </article>
+            <ul class="subgenres">
+              <li class="mini-card">
+                <span class="mini-card__title">Киберпанк</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-mecha-cyberpunk"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Киберпанк"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Суперроботы</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-mecha-super"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Суперроботы"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Фантастика</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-mecha-scifi"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Фантастика"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+            </ul>
           </li>
 
-          <li>
+          <li class="genre-col">
             <article class="card">
               <span class="card__icon" aria-hidden="true">☕</span>
               <h3 class="card__title">Повседневность</h3>
@@ -479,15 +805,69 @@
                 Спокойные истории без глобальных катастроф: будни, разговоры,
                 привычная всем рутина. Идеально, когда хочется отдохнуть.
               </p>
-              <ul class="tags" aria-label="Теги">
-                <li class="tag">уют</li>
-                <li class="tag">комедия</li>
-                <li class="tag">без спешки</li>
-              </ul>
             </article>
+            <ul class="subgenres">
+              <li class="mini-card">
+                <span class="mini-card__title">Музыка</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-slice-music"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Музыка"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Школа</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-slice-school"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Школа"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Работа</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-slice-work"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Работа"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+            </ul>
           </li>
 
-          <li>
+          <li class="genre-col">
             <article class="card">
               <span class="card__icon" aria-hidden="true">🧠</span>
               <h3 class="card__title">Психологический триллер</h3>
@@ -496,15 +876,69 @@
                 повороты. Заставляет думать и сомневаться в героях и их
                 поступках.
               </p>
-              <ul class="tags" aria-label="Теги">
-                <li class="tag">детектив</li>
-                <li class="tag">интрига</li>
-                <li class="tag">тьма</li>
-              </ul>
             </article>
+            <ul class="subgenres">
+              <li class="mini-card">
+                <span class="mini-card__title">Триллер</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-psych-thriller"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Триллер"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Детектив</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-psych-detective"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Детектив"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Саспенс</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-psych-suspense"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Саспенс"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+            </ul>
           </li>
 
-          <li>
+          <li class="genre-col">
             <article class="card">
               <span class="card__icon" aria-hidden="true">🏐</span>
               <h3 class="card__title">Спокон</h3>
@@ -512,15 +946,69 @@
                 Спортивные драмы: команда, изнурительные тренировки, важные
                 матчи и характер, который куётся через поражения и победы.
               </p>
-              <ul class="tags" aria-label="Теги">
-                <li class="tag">спорт</li>
-                <li class="tag">команда</li>
-                <li class="tag">мотивация</li>
-              </ul>
             </article>
+            <ul class="subgenres">
+              <li class="mini-card">
+                <span class="mini-card__title">Соревнования</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-spokon-comp"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Соревнования"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Боевые искусства</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-spokon-martial"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Боевые искусства"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Интеллектуальный спорт</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-spokon-mind"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Интеллектуальный спорт"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+            </ul>
           </li>
 
-          <li>
+          <li class="genre-col">
             <article class="card">
               <span class="card__icon" aria-hidden="true">✨</span>
               <h3 class="card__title">Фэнтези и магия</h3>
@@ -529,12 +1017,66 @@
                 Большие вселенные с проработанной мифологией и яркими
                 персонажами.
               </p>
-              <ul class="tags" aria-label="Теги">
-                <li class="tag">магия</li>
-                <li class="tag">путешествия</li>
-                <li class="tag">эпик</li>
-              </ul>
             </article>
+            <ul class="subgenres">
+              <li class="mini-card">
+                <span class="mini-card__title">Приключения</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-fantasy-adventure"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Приключения"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Экшен</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-fantasy-action"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Экшен"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+              <li class="mini-card">
+                <span class="mini-card__title">Фэнтези</span>
+                <button
+                  class="like-btn"
+                  type="button"
+                  data-like-id="sub-fantasy-main"
+                  aria-pressed="false"
+                  aria-label="Лайкнуть поджанр Фэнтези"
+                >
+                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  class="mini-card__remove"
+                  type="button"
+                  aria-label="Убрать поджанр"
+                >
+                  ×
+                </button>
+              </li>
+            </ul>
           </li>
         </ul>
       </section>
@@ -591,6 +1133,65 @@
           themeIcon.textContent = '🌙';
           themeText.textContent = 'Тёмная';
         }
+      });
+
+      function readLikes() {
+        try {
+          const raw = localStorage.getItem('animix_subgenre_likes');
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveLikes(data) {
+        try {
+          localStorage.setItem('animix_subgenre_likes', JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      const likesState = readLikes();
+
+      document.querySelectorAll('.subgenres .like-btn').forEach((btn) => {
+        const id = btn.dataset.likeId;
+        const heart = btn.querySelector('.like-btn__heart');
+        const isLiked = Boolean(likesState[id]);
+
+        if (isLiked) {
+          btn.classList.add('liked');
+          btn.setAttribute('aria-pressed', 'true');
+          heart.textContent = '♥';
+        }
+
+        heart.addEventListener('animationend', () => {
+          heart.classList.remove('animating');
+        });
+
+        btn.addEventListener('click', () => {
+          const nextLiked = !Boolean(likesState[id]);
+          likesState[id] = nextLiked;
+          saveLikes(likesState);
+
+          btn.classList.toggle('liked', nextLiked);
+          btn.setAttribute('aria-pressed', String(nextLiked));
+          heart.textContent = nextLiked ? '♥' : '♡';
+
+          heart.classList.remove('animating');
+          void heart.offsetWidth;
+          heart.classList.add('animating');
+        });
+      });
+
+      document.querySelectorAll('.mini-card__remove').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const miniCard = this.closest('.mini-card');
+          if (!miniCard || miniCard.classList.contains('removing')) return;
+
+          miniCard.classList.add('removing');
+          setTimeout(() => {
+            miniCard.remove();
+          }, 600);
+        });
       });
     </script>
   </body>
