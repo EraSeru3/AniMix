@@ -13,6 +13,36 @@
       href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                'Ubuntu',
+                'Trebuchet MS',
+                'Segoe UI',
+                'system-ui',
+                '-apple-system',
+                'sans-serif',
+              ],
+            },
+            keyframes: {
+              like: {
+                '0%': { transform: 'scale(1)' },
+                '40%': { transform: 'scale(1.45)' },
+                '70%': { transform: 'scale(0.92)' },
+                '100%': { transform: 'scale(1)' },
+              },
+            },
+            animation: {
+              like: 'like 0.45s ease',
+            },
+          },
+        },
+      };
+    </script>
     <style>
       :root {
         --bg: #292929;
@@ -24,11 +54,10 @@
         --mut: #eeeeee;
         --ac: #eeeeee;
         --ac2: #ff6666;
-        --tag-bg: #241c3b;
-        --tag-tx: #eeeeee;
         --btn-bg: #333333;
         --btn-tx: #eeeeee;
         --btn-border: #555555;
+        color-scheme: dark;
       }
 
       :root[data-theme='light'] {
@@ -41,17 +70,10 @@
         --mut: #444444;
         --ac: #d32f2f;
         --ac2: #7b1fa2;
-        --tag-bg: #f0e6ff;
-        --tag-tx: #4a148c;
         --btn-bg: #ffffff;
         --btn-tx: #333333;
         --btn-border: #cccccc;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
+        color-scheme: light;
       }
 
       html {
@@ -59,46 +81,18 @@
       }
 
       body {
-        margin: 0;
         padding-top: env(safe-area-inset-top, 0px);
         padding-bottom: env(safe-area-inset-bottom, 0px);
         background: var(--bg);
         color: var(--tx);
-        font-family: 'Ubuntu', 'Trebuchet MS', 'Segoe UI', system-ui,
-          -apple-system, sans-serif;
-        line-height: 1.6;
-        transition: background-color 0.3s, color 0.3s;
-      }
-
-      ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .wrap {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 0 16px;
       }
 
       .site-header {
-        padding: 16px 0 32px;
-        text-align: center;
         background: radial-gradient(
           900px 400px at 50% -10%,
           rgba(176, 107, 255, 0.28),
           transparent 70%
         );
-      }
-
-      .site-nav {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px 24px;
-        margin-bottom: 36px;
       }
 
       .site-nav::after {
@@ -111,181 +105,16 @@
         opacity: 0.65;
       }
 
-      .nav-list {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 20px;
-      }
-
-      .nav-link {
-        color: var(--mut);
-        text-decoration: none;
-        font-size: 15px;
-        font-weight: 500;
-        transition: color 0.2s;
-      }
-
-      .nav-link:hover,
-      .nav-link:focus-visible {
-        color: var(--ac);
-      }
-
-      .theme-toggle {
-        background: var(--btn-bg);
-        color: var(--btn-tx);
-        border: 1px solid var(--btn-border);
-        padding: 8px 14px;
-        border-radius: 20px;
-        cursor: pointer;
-        font: inherit;
-        font-size: 14px;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        transition: background-color 0.3s, color 0.3s, border-color 0.3s,
-          transform 0.2s;
-      }
-
-      .theme-toggle:hover {
-        transform: scale(1.05);
-      }
-
-      h1 {
-        margin: 0 0 12px;
-        font-size: clamp(32px, 9vw, 54px);
-        letter-spacing: 0.5px;
+      .title-gradient {
         background: linear-gradient(90deg, var(--ac), var(--ac2));
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
       }
 
-      .sub {
-        margin: 0 auto;
-        max-width: 560px;
-        color: var(--mut);
-        font-size: 16px;
-      }
-
-      .genres {
-        padding: 8px 0 40px;
-      }
-
-      .genres__head {
-        margin-bottom: 20px;
-      }
-
-      .genres__title {
-        font-size: 22px;
-        margin: 0 0 6px;
-      }
-
-      .genres__note {
-        color: var(--mut);
-        margin: 0;
-        font-size: 15px;
-      }
-
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 18px;
-      }
-
-      .genre-col {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        height: 100%;
-      }
-
-      .card {
-        display: flex;
-        flex-direction: column;
-        flex: 1 1 auto;
-        width: 100%;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 18px;
-        transition: transform 0.2s ease, border-color 0.25s, box-shadow 0.25s,
-          background-color 0.3s;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .card::after {
-        content: '';
-        position: absolute;
-        inset: 0 0 auto;
-        height: 3px;
+      .card-top-line {
         background: linear-gradient(90deg, var(--ac), var(--ac2));
         opacity: 0.5;
-      }
-
-      .card:hover {
-        transform: translateY(-6px);
-        border-color: var(--ac);
-        box-shadow: 0 14px 34px rgba(176, 107, 255, 0.18);
-      }
-
-      .card__icon {
-        font-size: 28px;
-        line-height: 1;
-      }
-
-      .card__title {
-        margin: 10px 0 8px;
-        font-size: 19px;
-      }
-
-      .card__text {
-        margin: 0;
-        color: var(--mut);
-        font-size: 15px;
-      }
-
-      @keyframes like {
-        0% {
-          transform: scale(1);
-        }
-        40% {
-          transform: scale(1.45);
-        }
-        70% {
-          transform: scale(0.92);
-        }
-        100% {
-          transform: scale(1);
-        }
-      }
-
-      .subgenres {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .mini-card {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        background: var(--mini-card);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 8px 12px;
-        min-height: 48px;
-        opacity: 1;
-        transition: opacity 0.3s ease, min-height 0.3s ease 0.3s,
-          padding 0.3s ease 0.3s, border-width 0.3s ease 0.3s,
-          transform 0.2s ease, background-color 0.3s;
-      }
-
-      .mini-card:hover {
-        transform: translateY(-2px);
-        border-color: var(--ac);
       }
 
       .mini-card.removing {
@@ -298,197 +127,45 @@
         transform: none;
       }
 
-      .mini-card__title {
-        font-size: 13px;
-        font-weight: 500;
-        color: var(--mut);
-        margin-right: 2px;
-      }
-
-      .mini-card > .like-btn {
-        margin-left: auto;
-      }
-
-      .like-btn {
-        flex: 0 0 auto;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--btn-bg);
-        color: var(--mut);
-        border: 1px solid var(--btn-border);
-        border-radius: 8px;
-        width: 24px;
-        height: 22px;
-        padding: 0;
-        font: inherit;
-        font-size: 13px;
-        line-height: 1;
-        cursor: pointer;
-        transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-      }
-
-      .like-btn:hover {
-        border-color: var(--tx);
-        color: var(--tx);
-      }
-
       .like-btn.liked {
         border-color: var(--tx);
         color: var(--tx);
         background: rgba(255, 102, 102, 0.14);
       }
-
-      .like-btn__heart {
-        display: inline-block;
-        line-height: 1;
-      }
-
-      .like-btn__heart.animating {
-        animation: like 0.45s ease;
-      }
-
-      .mini-card__remove {
-        flex: 0 0 auto;
-        background: transparent;
-        color: var(--mut);
-        border: 1px solid var(--btn-border);
-        border-radius: 6px;
-        width: 22px;
-        height: 22px;
-        line-height: 1;
-        font-size: 13px;
-        cursor: pointer;
-        transition: background-color 0.2s, color 0.2s;
-      }
-
-      .mini-card__remove:hover {
-        background: var(--tx);
-        color: var(--bg);
-        border-color: var(--tx);
-      }
-
-      .banner {
-        margin: 0 auto 32px;
-        max-width: 1100px;
-        padding: 0 16px;
-      }
-
-      .banner img {
-        width: 100%;
-        max-height: 240px;
-        object-fit: cover;
-        border-radius: 16px;
-        border: 1px solid var(--line);
-        display: block;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-      }
-
-      .site-footer {
-        background: var(--bg2);
-        border-top: 1px solid var(--line);
-        transition: background-color 0.3s;
-      }
-
-      .site-footer p {
-        margin: 0;
-        text-align: center;
-        color: var(--mut);
-        font-size: 14px;
-        padding: 20px 0 28px;
-      }
-
-      @media (min-width: 600px) {
-        .wrap {
-          padding: 0 20px;
-        }
-
-        .site-header {
-          padding: 20px 0 50px;
-        }
-
-        .site-nav {
-          margin-bottom: 48px;
-        }
-
-        .sub {
-          font-size: 17px;
-        }
-
-        .genres {
-          padding: 8px 0 60px;
-        }
-
-        .genres__head {
-          margin-bottom: 26px;
-        }
-
-        .genres__title {
-          font-size: 26px;
-        }
-
-        .card {
-          padding: 22px;
-        }
-
-        .card__title {
-          font-size: 20px;
-        }
-
-        .banner {
-          padding: 0 20px;
-          margin-bottom: 50px;
-        }
-
-        .banner img {
-          max-height: 400px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        .card,
-        .theme-toggle,
-        .nav-link,
-        .mini-card,
-        .like-btn {
-          transition: none;
-        }
-
-        .like-btn__heart.animating {
-          animation: none;
-        }
-
-        .card:hover,
-        .theme-toggle:hover,
-        .mini-card:hover {
-          transform: none;
-        }
-      }
-
-      :root {
-        color-scheme: dark;
-      }
-
-      :root[data-theme='light'] {
-        color-scheme: light;
-      }
     </style>
   </head>
-  <body>
-    <header class="site-header">
-      <div class="wrap">
-        <nav class="site-nav" aria-label="Основная навигация">
-          <ul class="nav-list">
-            <li><a class="nav-link" href="#genres-title">Жанры</a></li>
-            <li><a class="nav-link" href="#banner">Галерея</a></li>
-            <li><a class="nav-link" href="#footer">О проекте</a></li>
+  <body class="m-0 leading-[1.6] transition-colors duration-300">
+    <header class="site-header pt-4 pb-8 sm:pt-5 sm:pb-[50px] text-center">
+      <div class="max-w-[1100px] mx-auto px-4 sm:px-5">
+        <nav
+          class="site-nav flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-9 sm:mb-12"
+          aria-label="Основная навигация"
+        >
+          <ul class="m-0 p-0 list-none flex flex-wrap items-center gap-5">
+            <li>
+              <a
+                class="no-underline text-[15px] font-medium text-[var(--mut)] transition-colors duration-200 hover:text-[var(--ac)] focus-visible:text-[var(--ac)]"
+                href="#genres-title"
+                >Жанры</a
+              >
+            </li>
+            <li>
+              <a
+                class="no-underline text-[15px] font-medium text-[var(--mut)] transition-colors duration-200 hover:text-[var(--ac)] focus-visible:text-[var(--ac)]"
+                href="#banner"
+                >Галерея</a
+              >
+            </li>
+            <li>
+              <a
+                class="no-underline text-[15px] font-medium text-[var(--mut)] transition-colors duration-200 hover:text-[var(--ac)] focus-visible:text-[var(--ac)]"
+                href="#footer"
+                >О проекте</a
+              >
+            </li>
           </ul>
           <button
-            class="theme-toggle"
+            class="bg-[var(--btn-bg)] text-[var(--btn-tx)] border border-[var(--btn-border)] px-3.5 py-2 rounded-[20px] cursor-pointer text-sm font-medium flex items-center gap-1.5 transition-all duration-200 hover:scale-105"
             id="themeBtn"
             type="button"
             aria-label="Переключить тему"
@@ -498,600 +175,326 @@
           </button>
         </nav>
 
-        <h1>AniMix</h1>
-        <p class="sub">Популярные направления в мире анимации</p>
+        <h1 class="title-gradient m-0 mb-3 text-[clamp(32px,9vw,54px)] tracking-[0.5px] font-bold">
+          AniMix
+        </h1>
+        <p class="m-0 mx-auto max-w-[560px] text-[var(--mut)] text-base sm:text-[17px]">
+          Популярные направления в мире анимации
+        </p>
       </div>
     </header>
 
     <main>
-      <section class="genres wrap" aria-labelledby="genres-title">
-        <header class="genres__head">
-          <h2 class="genres__title" id="genres-title">Основные жанры</h2>
-          <p class="genres__note">
+      <section
+        class="max-w-[1100px] mx-auto px-4 sm:px-5 pt-2 pb-10 sm:pb-[60px]"
+        aria-labelledby="genres-title"
+      >
+        <header class="mb-5 sm:mb-[26px]">
+          <h2 class="text-[22px] sm:text-[26px] m-0 mb-1.5 font-bold" id="genres-title">
+            Основные жанры
+          </h2>
+          <p class="text-[var(--mut)] m-0 text-[15px]">
             Восемь жанров аниме и классические поджанры под каждой карточкой.
           </p>
         </header>
 
-        <ul class="cards">
-          <li class="genre-col">
-            <article class="card">
-              <span class="card__icon" aria-hidden="true">⚔️</span>
-              <h3 class="card__title">Сёнэн</h3>
-              <p class="card__text">
-                Аниме для юной мужской аудитории: динамичные бои, дружба,
-                упорные тренировки и герой, который становится сильнее с каждой
-                серией.
+        <ul class="m-0 p-0 list-none grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-[18px]">
+          <!-- 1. Сёнэн -->
+          <li class="flex flex-col gap-2.5 h-full">
+            <article class="relative overflow-hidden flex flex-col flex-auto w-full bg-[var(--card)] border border-[var(--line)] rounded-2xl p-[18px] sm:p-[22px] transition-all duration-200 hover:-translate-y-1.5 hover:border-[var(--ac)] hover:shadow-[0_14px_34px_rgba(176,107,255,0.18)]">
+              <div class="card-top-line absolute inset-x-0 top-0 h-[3px]"></div>
+              <span class="text-[28px] leading-none" aria-hidden="true">⚔️</span>
+              <h3 class="mt-2.5 mb-2 text-[19px] sm:text-xl font-bold">Сёнэн</h3>
+              <p class="m-0 text-[var(--mut)] text-[15px]">
+                Аниме для юной мужской аудитории: динамичные бои, дружба, упорные тренировки и герой, который становится сильнее с каждой серией.
               </p>
             </article>
-            <ul class="subgenres">
-              <li class="mini-card">
-                <span class="mini-card__title">Боевые искусства</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-shonen-martial"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Боевые искусства"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+            <ul class="m-0 p-0 list-none flex flex-col gap-2">
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Боевые искусства</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-shonen-martial" aria-pressed="false" aria-label="Лайкнуть поджанр Боевые искусства">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Приключения</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-shonen-adventure"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Приключения"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Приключения</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-shonen-adventure" aria-pressed="false" aria-label="Лайкнуть поджанр Приключения">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Экшен</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-shonen-action"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Экшен"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Экшен</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-shonen-action" aria-pressed="false" aria-label="Лайкнуть поджанр Экшен">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
             </ul>
           </li>
 
-          <li class="genre-col">
-            <article class="card">
-              <span class="card__icon" aria-hidden="true">🌸</span>
-              <h3 class="card__title">Сёдзё</h3>
-              <p class="card__text">
-                Истории о чувствах и взрослении, рассчитанные на девушек. В
-                основе — школьная романтика, переживания и тёплая, мягкая
-                рисовка.
+          <!-- 2. Сёдзё -->
+          <li class="flex flex-col gap-2.5 h-full">
+            <article class="relative overflow-hidden flex flex-col flex-auto w-full bg-[var(--card)] border border-[var(--line)] rounded-2xl p-[18px] sm:p-[22px] transition-all duration-200 hover:-translate-y-1.5 hover:border-[var(--ac)] hover:shadow-[0_14px_34px_rgba(176,107,255,0.18)]">
+              <div class="card-top-line absolute inset-x-0 top-0 h-[3px]"></div>
+              <span class="text-[28px] leading-none" aria-hidden="true">🌸</span>
+              <h3 class="mt-2.5 mb-2 text-[19px] sm:text-xl font-bold">Сёдзё</h3>
+              <p class="m-0 text-[var(--mut)] text-[15px]">
+                Истории о чувствах и взрослении, рассчитанные на девушек. В основе — школьная романтика, переживания и тёплая, мягкая рисовка.
               </p>
             </article>
-            <ul class="subgenres">
-              <li class="mini-card">
-                <span class="mini-card__title">Дзёсэй</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-shojo-josei"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Дзёсэй"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+            <ul class="m-0 p-0 list-none flex flex-col gap-2">
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Дзёсэй</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-shojo-josei" aria-pressed="false" aria-label="Лайкнуть поджанр Дзёсэй">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Школьная романтика</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-shojo-romance"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Школьная романтика"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Школьная романтика</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-shojo-romance" aria-pressed="false" aria-label="Лайкнуть поджанр Школьная романтика">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Сёдзё-ай</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-shojo-ai"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Сёдзё-ай"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Сёдзё-ай</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-shojo-ai" aria-pressed="false" aria-label="Лайкнуть поджанр Сёдзё-ай">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
             </ul>
           </li>
 
-          <li class="genre-col">
-            <article class="card">
-              <span class="card__icon" aria-hidden="true">🌀</span>
-              <h3 class="card__title">Исекай</h3>
-              <p class="card__text">
-                Герой попадает в другой мир — фэнтезийный, игровой или
-                магический — и начинает жизнь заново, часто с необычными
-                способностями.
+          <!-- 3. Исекай -->
+          <li class="flex flex-col gap-2.5 h-full">
+            <article class="relative overflow-hidden flex flex-col flex-auto w-full bg-[var(--card)] border border-[var(--line)] rounded-2xl p-[18px] sm:p-[22px] transition-all duration-200 hover:-translate-y-1.5 hover:border-[var(--ac)] hover:shadow-[0_14px_34px_rgba(176,107,255,0.18)]">
+              <div class="card-top-line absolute inset-x-0 top-0 h-[3px]"></div>
+              <span class="text-[28px] leading-none" aria-hidden="true">🌀</span>
+              <h3 class="mt-2.5 mb-2 text-[19px] sm:text-xl font-bold">Исекай</h3>
+              <p class="m-0 text-[var(--mut)] text-[15px]">
+                Герой попадает в другой мир — фэнтезийный, игровой или магический — и начинает жизнь заново, часто с необычными способностями.
               </p>
             </article>
-            <ul class="subgenres">
-              <li class="mini-card">
-                <span class="mini-card__title">Игровой мир (LitRPG)</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-isekai-litrpg"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Игровой мир"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+            <ul class="m-0 p-0 list-none flex flex-col gap-2">
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Игровой мир (LitRPG)</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-isekai-litrpg" aria-pressed="false" aria-label="Лайкнуть поджанр Игровой мир">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Перерождение</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-isekai-rebirth"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Перерождение"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Перерождение</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-isekai-rebirth" aria-pressed="false" aria-label="Лайкнуть поджанр Перерождение">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Реинкарнация</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-isekai-reincarnation"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Реинкарнация"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Реинкарнация</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-isekai-reincarnation" aria-pressed="false" aria-label="Лайкнуть поджанр Реинкарнация">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
             </ul>
           </li>
 
-          <li class="genre-col">
-            <article class="card">
-              <span class="card__icon" aria-hidden="true">🤖</span>
-              <h3 class="card__title">Меха</h3>
-              <p class="card__text">
-                Гигантские боевые роботы, пилоты и масштабные конфликты. Часто
-                соединяет зрелищные сражения с размышлениями о войне, жестокой
-                власти и человечности.
+          <!-- 4. Меха -->
+          <li class="flex flex-col gap-2.5 h-full">
+            <article class="relative overflow-hidden flex flex-col flex-auto w-full bg-[var(--card)] border border-[var(--line)] rounded-2xl p-[18px] sm:p-[22px] transition-all duration-200 hover:-translate-y-1.5 hover:border-[var(--ac)] hover:shadow-[0_14px_34px_rgba(176,107,255,0.18)]">
+              <div class="card-top-line absolute inset-x-0 top-0 h-[3px]"></div>
+              <span class="text-[28px] leading-none" aria-hidden="true">🤖</span>
+              <h3 class="mt-2.5 mb-2 text-[19px] sm:text-xl font-bold">Меха</h3>
+              <p class="m-0 text-[var(--mut)] text-[15px]">
+                Гигантские боевые роботы, пилоты и масштабные конфликты. Часто соединяет зрелищные сражения с размышлениями о войне, жестокой власти и человечности.
               </p>
             </article>
-            <ul class="subgenres">
-              <li class="mini-card">
-                <span class="mini-card__title">Киберпанк</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-mecha-cyberpunk"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Киберпанк"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+            <ul class="m-0 p-0 list-none flex flex-col gap-2">
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Киберпанк</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-mecha-cyberpunk" aria-pressed="false" aria-label="Лайкнуть поджанр Киберпанк">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Суперроботы</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-mecha-super"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Суперроботы"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Суперроботы</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-mecha-super" aria-pressed="false" aria-label="Лайкнуть поджанр Суперроботы">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Фантастика</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-mecha-scifi"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Фантастика"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Фантастика</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-mecha-scifi" aria-pressed="false" aria-label="Лайкнуть поджанр Фантастика">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
             </ul>
           </li>
 
-          <li class="genre-col">
-            <article class="card">
-              <span class="card__icon" aria-hidden="true">☕</span>
-              <h3 class="card__title">Повседневность</h3>
-              <p class="card__text">
-                Спокойные истории без глобальных катастроф: будни, разговоры,
-                привычная всем рутина. Идеально, когда хочется отдохнуть.
+          <!-- 5. Повседневность -->
+          <li class="flex flex-col gap-2.5 h-full">
+            <article class="relative overflow-hidden flex flex-col flex-auto w-full bg-[var(--card)] border border-[var(--line)] rounded-2xl p-[18px] sm:p-[22px] transition-all duration-200 hover:-translate-y-1.5 hover:border-[var(--ac)] hover:shadow-[0_14px_34px_rgba(176,107,255,0.18)]">
+              <div class="card-top-line absolute inset-x-0 top-0 h-[3px]"></div>
+              <span class="text-[28px] leading-none" aria-hidden="true">☕</span>
+              <h3 class="mt-2.5 mb-2 text-[19px] sm:text-xl font-bold">Повседневность</h3>
+              <p class="m-0 text-[var(--mut)] text-[15px]">
+                Спокойные истории без глобальных катастроф: будни, разговоры, привычная всем рутина. Идеально, когда хочется отдохнуть.
               </p>
             </article>
-            <ul class="subgenres">
-              <li class="mini-card">
-                <span class="mini-card__title">Музыка</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-slice-music"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Музыка"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+            <ul class="m-0 p-0 list-none flex flex-col gap-2">
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Музыка</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-slice-music" aria-pressed="false" aria-label="Лайкнуть поджанр Музыка">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Школа</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-slice-school"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Школа"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Школа</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-slice-school" aria-pressed="false" aria-label="Лайкнуть поджанр Школа">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Работа</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-slice-work"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Работа"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Работа</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-slice-work" aria-pressed="false" aria-label="Лайкнуть поджанр Работа">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
             </ul>
           </li>
 
-          <li class="genre-col">
-            <article class="card">
-              <span class="card__icon" aria-hidden="true">🧠</span>
-              <h3 class="card__title">Психологический триллер</h3>
-              <p class="card__text">
-                Напряжённые интеллектуальные дуэли, тёмные мотивы и неожиданные
-                повороты. Заставляет думать и сомневаться в героях и их
-                поступках.
+          <!-- 6. Психологический триллер -->
+          <li class="flex flex-col gap-2.5 h-full">
+            <article class="relative overflow-hidden flex flex-col flex-auto w-full bg-[var(--card)] border border-[var(--line)] rounded-2xl p-[18px] sm:p-[22px] transition-all duration-200 hover:-translate-y-1.5 hover:border-[var(--ac)] hover:shadow-[0_14px_34px_rgba(176,107,255,0.18)]">
+              <div class="card-top-line absolute inset-x-0 top-0 h-[3px]"></div>
+              <span class="text-[28px] leading-none" aria-hidden="true">🧠</span>
+              <h3 class="mt-2.5 mb-2 text-[19px] sm:text-xl font-bold">Психологический триллер</h3>
+              <p class="m-0 text-[var(--mut)] text-[15px]">
+                Напряжённые интеллектуальные дуэли, тёмные мотивы и неожиданные повороты. Заставляет думать и сомневаться в героях и их поступках.
               </p>
             </article>
-            <ul class="subgenres">
-              <li class="mini-card">
-                <span class="mini-card__title">Триллер</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-psych-thriller"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Триллер"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+            <ul class="m-0 p-0 list-none flex flex-col gap-2">
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Триллер</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-psych-thriller" aria-pressed="false" aria-label="Лайкнуть поджанр Триллер">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Детектив</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-psych-detective"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Детектив"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Детектив</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-psych-detective" aria-pressed="false" aria-label="Лайкнуть поджанр Детектив">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Саспенс</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-psych-suspense"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Саспенс"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Саспенс</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-psych-suspense" aria-pressed="false" aria-label="Лайкнуть поджанр Саспенс">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
             </ul>
           </li>
 
-          <li class="genre-col">
-            <article class="card">
-              <span class="card__icon" aria-hidden="true">🏐</span>
-              <h3 class="card__title">Спокон</h3>
-              <p class="card__text">
-                Спортивные драмы: команда, изнурительные тренировки, важные
-                матчи и характер, который куётся через поражения и победы.
+          <!-- 7. Спокон -->
+          <li class="flex flex-col gap-2.5 h-full">
+            <article class="relative overflow-hidden flex flex-col flex-auto w-full bg-[var(--card)] border border-[var(--line)] rounded-2xl p-[18px] sm:p-[22px] transition-all duration-200 hover:-translate-y-1.5 hover:border-[var(--ac)] hover:shadow-[0_14px_34px_rgba(176,107,255,0.18)]">
+              <div class="card-top-line absolute inset-x-0 top-0 h-[3px]"></div>
+              <span class="text-[28px] leading-none" aria-hidden="true">🏐</span>
+              <h3 class="mt-2.5 mb-2 text-[19px] sm:text-xl font-bold">Спокон</h3>
+              <p class="m-0 text-[var(--mut)] text-[15px]">
+                Спортивные драмы: команда, изнурительные тренировки, важные матчи и характер, который куётся через поражения и победы.
               </p>
             </article>
-            <ul class="subgenres">
-              <li class="mini-card">
-                <span class="mini-card__title">Соревнования</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-spokon-comp"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Соревнования"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+            <ul class="m-0 p-0 list-none flex flex-col gap-2">
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Соревнования</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-spokon-comp" aria-pressed="false" aria-label="Лайкнуть поджанр Соревнования">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Боевые искусства</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-spokon-martial"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Боевые искусства"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Боевые искусства</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-spokon-martial" aria-pressed="false" aria-label="Лайкнуть поджанр Боевые искусства">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Интеллектуальный спорт</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-spokon-mind"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Интеллектуальный спорт"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Интеллектуальный спорт</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-spokon-mind" aria-pressed="false" aria-label="Лайкнуть поджанр Интеллектуальный спорт">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
             </ul>
           </li>
 
-          <li class="genre-col">
-            <article class="card">
-              <span class="card__icon" aria-hidden="true">✨</span>
-              <h3 class="card__title">Фэнтези и магия</h3>
-              <p class="card__text">
-                Волшебные миры, заклинания, древние легенды и путешествия.
-                Большие вселенные с проработанной мифологией и яркими
-                персонажами.
+          <!-- 8. Фэнтези и магия -->
+          <li class="flex flex-col gap-2.5 h-full">
+            <article class="relative overflow-hidden flex flex-col flex-auto w-full bg-[var(--card)] border border-[var(--line)] rounded-2xl p-[18px] sm:p-[22px] transition-all duration-200 hover:-translate-y-1.5 hover:border-[var(--ac)] hover:shadow-[0_14px_34px_rgba(176,107,255,0.18)]">
+              <div class="card-top-line absolute inset-x-0 top-0 h-[3px]"></div>
+              <span class="text-[28px] leading-none" aria-hidden="true">✨</span>
+              <h3 class="mt-2.5 mb-2 text-[19px] sm:text-xl font-bold">Фэнтези и магия</h3>
+              <p class="m-0 text-[var(--mut)] text-[15px]">
+                Волшебные миры, заклинания, древние легенды и путешествия. Большие вселенные с проработанной мифологией и яркими персонажами.
               </p>
             </article>
-            <ul class="subgenres">
-              <li class="mini-card">
-                <span class="mini-card__title">Приключения</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-fantasy-adventure"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Приключения"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+            <ul class="m-0 p-0 list-none flex flex-col gap-2">
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Приключения</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-fantasy-adventure" aria-pressed="false" aria-label="Лайкнуть поджанр Приключения">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Экшен</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-fantasy-action"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Экшен"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Экшен</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-fantasy-action" aria-pressed="false" aria-label="Лайкнуть поджанр Экшен">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
-              <li class="mini-card">
-                <span class="mini-card__title">Фэнтези</span>
-                <button
-                  class="like-btn"
-                  type="button"
-                  data-like-id="sub-fantasy-main"
-                  aria-pressed="false"
-                  aria-label="Лайкнуть поджанр Фэнтези"
-                >
-                  <span class="like-btn__heart" aria-hidden="true">♡</span>
+              <li class="mini-card flex items-center gap-1.5 bg-[var(--mini-card)] border border-[var(--line)] rounded-xl px-3 py-2 min-h-[48px] opacity-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--ac)]">
+                <span class="text-[13px] font-medium text-[var(--mut)] mr-auto">Фэнтези</span>
+                <button class="like-btn shrink-0 inline-flex items-center justify-center bg-[var(--btn-bg)] text-[var(--mut)] border border-[var(--btn-border)] rounded-lg w-6 h-[22px] p-0 text-[13px] leading-none cursor-pointer transition-colors duration-200 hover:border-[var(--tx)] hover:text-[var(--tx)]" type="button" data-like-id="sub-fantasy-main" aria-pressed="false" aria-label="Лайкнуть поджанр Фэнтези">
+                  <span class="like-btn__heart inline-block leading-none" aria-hidden="true">♡</span>
                 </button>
-                <button
-                  class="mini-card__remove"
-                  type="button"
-                  aria-label="Убрать поджанр"
-                >
-                  ×
-                </button>
+                <button class="mini-card__remove shrink-0 bg-transparent text-[var(--mut)] border border-[var(--btn-border)] rounded-md w-[22px] h-[22px] leading-none text-[13px] cursor-pointer transition-colors duration-200 hover:bg-[var(--tx)] hover:text-[var(--bg)] hover:border-[var(--tx)]" type="button" aria-label="Убрать поджанр">×</button>
               </li>
             </ul>
           </li>
         </ul>
       </section>
 
-      <figure class="banner" id="banner">
+      <figure class="mx-auto mb-8 sm:mb-[50px] max-w-[1100px] px-4 sm:px-5" id="banner">
         <img
           src="https://en.free-wallpapers.su/data/media/3/big/anm8025.jpg"
           alt="Аниме баннер"
           loading="lazy"
+          class="w-full max-h-[240px] sm:max-h-[400px] object-cover rounded-2xl border border-[var(--line)] block shadow-[0_8px_24px_rgba(0,0,0,0.15)]"
         />
       </figure>
     </main>
 
-    <footer class="site-footer" id="footer">
-      <p>AniMix · подборка жанров аниме · 2026</p>
+    <footer class="bg-[var(--bg2)] border-t border-[var(--line)] transition-colors duration-300" id="footer">
+      <p class="m-0 text-center text-[var(--mut)] text-sm pt-5 pb-7">
+        AniMix · подборка жанров аниме · 2026
+      </p>
     </footer>
 
     <script>
@@ -1152,7 +555,7 @@
 
       const likesState = readLikes();
 
-      document.querySelectorAll('.subgenres .like-btn').forEach((btn) => {
+      document.querySelectorAll('.subgenres .like-btn, .like-btn').forEach((btn) => {
         const id = btn.dataset.likeId;
         const heart = btn.querySelector('.like-btn__heart');
         const isLiked = Boolean(likesState[id]);
@@ -1164,7 +567,7 @@
         }
 
         heart.addEventListener('animationend', () => {
-          heart.classList.remove('animating');
+          heart.classList.remove('animate-like');
         });
 
         btn.addEventListener('click', () => {
@@ -1176,23 +579,4 @@
           btn.setAttribute('aria-pressed', String(nextLiked));
           heart.textContent = nextLiked ? '♥' : '♡';
 
-          heart.classList.remove('animating');
-          void heart.offsetWidth;
-          heart.classList.add('animating');
-        });
-      });
-
-      document.querySelectorAll('.mini-card__remove').forEach((btn) => {
-        btn.addEventListener('click', function () {
-          const miniCard = this.closest('.mini-card');
-          if (!miniCard || miniCard.classList.contains('removing')) return;
-
-          miniCard.classList.add('removing');
-          setTimeout(() => {
-            miniCard.remove();
-          }, 600);
-        });
-      });
-    </script>
-  </body>
-</html>
+          heart.class
